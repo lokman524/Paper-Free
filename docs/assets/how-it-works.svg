@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">How Paper-Free works</title>
+  <desc id="desc">A five-step learning loop: teachers build papers, students practise, answers are marked, mistakes are collected, and progress insights drive improvement.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="380" rx="28" fill="#f8fafc" />
+  <text x="48" y="56" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">
+    A simple learning loop
+  </text>
+  <text x="48" y="84" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" fill="#64748b">
+    Paper-Free connects teaching, practice, feedback and progress in one place.
+  </text>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="118" width="196" height="128" rx="18" fill="#ffffff" stroke="#e2e8f0" />
+    <circle cx="70" cy="148" r="14" fill="#dbeafe" />
+    <text x="70" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+    <text x="60" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Build the question bank</text>
+    <text x="60" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Teachers add papers, questions,</text>
+    <text x="60" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">marks and marking schemes.</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g filter="url(#shadow)">
+    <rect x="268" y="118" width="196" height="128" rx="18" fill="#ffffff" stroke="#e2e8f0" />
+    <circle cx="298" cy="148" r="14" fill="#ede9fe" />
+    <text x="298" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">2</text>
+    <text x="288" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Students practise</text>
+    <text x="288" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Full papers, selected ranges or</text>
+    <text x="288" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">random sets on any device.</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g filter="url(#shadow)">
+    <rect x="496" y="118" width="196" height="128" rx="18" fill="#ffffff" stroke="#e2e8f0" />
+    <circle cx="526" cy="148" r="14" fill="#ccfbf1" />
+    <text x="526" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f766e">3</text>
+    <text x="516" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Answers are marked</text>
+    <text x="516" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">MC is instant. Long answers</text>
+    <text x="516" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">are self-marked with guidance.</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g filter="url(#shadow)">
+    <rect x="724" y="118" width="196" height="128" rx="18" fill="#ffffff" stroke="#e2e8f0" />
+    <circle cx="754" cy="148" r="14" fill="#ffe4e6" />
+    <text x="754" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#be123c">4</text>
+    <text x="744" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Mistakes are kept</text>
+    <text x="744" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Wrong answers go into an</text>
+    <text x="744" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">error book automatically.</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g filter="url(#shadow)">
+    <rect x="952" y="118" width="196" height="128" rx="18" fill="#ffffff" stroke="#e2e8f0" />
+    <circle cx="982" cy="148" r="14" fill="#fef3c7" />
+    <text x="982" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#b45309">5</text>
+    <text x="972" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Progress is visible</text>
+    <text x="972" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Students and teachers see</text>
+    <text x="972" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">accuracy and learning records.</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="238" y1="182" x2="264" y2="182" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="466" y1="182" x2="492" y2="182" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="694" y1="182" x2="720" y2="182" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="922" y1="182" x2="948" y2="182" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Feedback loop -->
+  <path d="M 1050 250 C 1050 306, 960 318, 860 318 L 390 318 C 330 318, 320 300, 320 252"
+        fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7" marker-end="url(#arrow)" />
+  <text x="690" y="344" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#64748b">
+    Practice → review → improve
+  </text>
+</svg>

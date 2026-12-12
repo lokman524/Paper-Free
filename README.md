@@ -1,284 +1,193 @@
 # Paper-Free
 
-**A bilingual exam-practice platform for schools.**
+### Every practice paper. Every mistake. Every step forward.
 
-Paper-Free helps students practise real exam papers, track mistakes, and see their progress. Teachers and admins manage subjects, papers, questions, classes, accounts and analytics from a web panel.
+Paper-Free is a bilingual exam-practice platform that helps schools turn practice into measurable progress.
+Students work through real exam-style papers, get immediate feedback, and build a personal record of the
+questions they got wrong. Teachers get a clear view of how their classes are doing—without collecting and
+marking piles of paper.
 
-Built for a school-scale pilot (up to roughly 500 students), with Android, iOS and web clients.
-
----
-
-## Why Paper-Free
-
-- Students practise full papers, question ranges, or random sets.
-- Multiple-choice questions are marked automatically.
-- Long answers are self-marked against model answers and marking schemes, with partial marks.
-- Wrong answers go into an error book automatically.
-- Learning records show attempts, accuracy and per-subject progress.
-- Teachers author content and monitor their classes.
-- Admins manage the whole school.
-- The interface switches between **English** and **繁體中文**.
+<p align="center">
+  <img src="docs/screenshots/student-home.png" width="260" alt="Student home screen" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/student-quiz.png" width="260" alt="Quiz question screen" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/student-results.png" width="260" alt="Quiz results screen" />
+</p>
 
 ---
 
-## Roles
+## The problem
 
-| Role | What they can do |
+Exam practice is still largely paper-based.
+
+- Worksheets get lost, damaged or never returned.
+- Students repeat the same mistakes because nothing tracks them.
+- Teachers spend hours marking multiple-choice questions by hand.
+- Long answers are hard to review consistently.
+- School leaders have little visibility into what students actually struggle with.
+
+Paper-Free replaces that loose collection of papers and spreadsheets with one organised practice system.
+
+---
+
+## What Paper-Free does
+
+Paper-Free connects the full practice cycle:
+
+1. **Teachers build the question bank** — subjects, papers, questions, marks and marking schemes.
+2. **Students practise** — full papers, selected ranges or random question sets.
+3. **Answers are marked** — multiple choice instantly; long answers through guided self-marking.
+4. **Mistakes are collected** — wrong questions go into a personal error book automatically.
+5. **Progress becomes visible** — students and teachers see accuracy, attempts and learning records.
+
+<p align="center">
+  <img src="docs/assets/how-it-works.png" width="100%" alt="How Paper-Free works: build, practise, mark, review, improve" />
+</p>
+
+---
+
+## Core functions
+
+### For students
+
+- Browse subjects and exam-style papers.
+- Practise a whole paper, a question range or a random set.
+- See whether a multiple-choice answer is correct straight away.
+- Mark long answers against a model answer and marking scheme.
+- Build an error book of questions to revisit.
+- Follow learning records and see which subjects need more work.
+- Switch between **English** and **繁體中文**.
+- Use the same account on phone, tablet and web.
+
+### For teachers
+
+- Create and organise subjects, papers and questions.
+- Publish papers when they are ready.
+- Share a class join code instead of collecting accounts manually.
+- See class accuracy and individual student progress.
+- Reuse and refine the question bank each year.
+
+### For school leaders
+
+- A single view of student and class activity.
+- Consistent practice across classes.
+- A reusable, school-owned content library.
+- Admin controls for accounts, roles and password resets.
+- No paper handling, scanning or manual score collection.
+
+---
+
+## A closer look
+
+<p align="center">
+  <img src="docs/screenshots/student-subjects.png" width="260" alt="Subject and paper list" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/student-error-books.png" width="260" alt="Error book screen" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/student-records.png" width="260" alt="Learning records screen" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/admin-dashboard.png" width="100%" alt="School admin dashboard" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/admin-paper-editor.png" width="100%" alt="Admin paper and question editor" />
+</p>
+
+---
+
+## Why schools choose Paper-Free
+
+**Practice feels like the real exam.**  
+Full-paper mode, optional timers and the same question structure students will meet in the exam hall.
+
+**Mistakes become a study plan.**  
+Every wrong answer is collected automatically, so revision starts from what the student actually needs.
+
+**Long answers are not ignored.**  
+Students compare their work with a model answer and marking scheme, then award partial marks honestly.
+
+**Teachers get their time back.**  
+Multiple-choice marking is instant. Class progress is visible without collecting and marking paper.
+
+**It works the way students already work.**  
+Phone, tablet and web—no new hardware required.
+
+**Bilingual by design.**  
+The interface switches between English and Traditional Chinese, and content can be tagged by language.
+
+**The school owns the content.**  
+Accounts, papers and classes live in a school-controlled deployment, not inside a public question marketplace.
+
+---
+
+## What Paper-Free helps achieve
+
+- More practice completed, with less administrative effort.
+- Faster feedback after every attempt.
+- A clear record of mistakes and improvement over time.
+- Better-targeted revision for individual students.
+- Evidence for teachers about which topics need re-teaching.
+- A question bank that grows more valuable every year.
+
+---
+
+## Who it is for
+
+- Secondary schools preparing students for public examinations.
+- Tutoring centres running repeated practice programmes.
+- Schools building a shared, bilingual question bank.
+- Teachers who want useful progress data without extra marking.
+
+Paper-Free is designed for a school-scale pilot: start with one class and one paper, then expand as the
+question bank and workflows settle.
+
+---
+
+## At a glance
+
+| | |
 | --- | --- |
-| **Student** | Browse subjects and papers, take quizzes, self-mark long answers, save error books, view learning records, update profile/language |
-| **Teacher** | Author subjects/papers/questions they own, create classes, manage students, view class analytics |
-| **Admin** | Everything, plus all content, all classes, user accounts, password resets, role changes, imports/exports and school-wide stats |
-| **Guest** | Try the app without registering. Guest progress is upgraded in place when they create an account. |
+| **Users** | Students, teachers, school admins and guests |
+| **Subjects** | Any school subject, with bilingual names |
+| **Question types** | Multiple choice and long answer |
+| **Practice modes** | Full paper, selected range and random set |
+| **Platforms** | Android, iOS and web |
+| **Languages** | English and Traditional Chinese |
+| **Content** | School-owned, with import and export |
+| **Progress** | Error books, accuracy and learning records |
 
 ---
 
-## Features
+## A typical school journey
 
-### Student app
-
-- Email/password login, signup with class code, and guest mode.
-- Home dashboard with accuracy, attempts and subject shortcuts.
-- Subject → paper → question browsing.
-- Quiz modes: full paper, custom range, random set.
-- Optional countdown timer with automatic submission.
-- Immediate MC feedback in practice modes; hidden during full-paper attempts.
-- Long-answer typed responses and photo attachments.
-- Self-marking at the end of a quiz or immediately after each long answer, configured per paper.
-- Review screen with correct options, your answers, model answers, marking schemes and marks.
-- Automatic wrong-answer collection into the default error book.
-- Custom error books with add/remove and “practise these questions”.
-- Learning records with attempt history and subject accuracy.
-- Profile photo upload (requires R2), language switch and logout.
-- Responsive layout for phone, tablet and web.
-
-### Teacher/admin panel
-
-- Dashboard with school-wide metrics.
-- Subject, paper and question management.
-- Question editor with MC/long-answer types, marks, topics, model answers, marking schemes and images.
-- Question reordering and publish/unpublish.
-- JSON and CSV question import.
-- Paper export as JSON.
-- Classes with join codes, teacher assignment and student management.
-- Class analytics with per-student accuracy.
-- User management: create users, change roles, reset passwords.
-- Teacher-scoped access to classes, students and analytics.
+1. **Start small.** Add one paper and one class.
+2. **Share the class code.** Students join and practise immediately.
+3. **Review the first results.** Look at accuracy by class and by student.
+4. **Build the habit.** Add papers, refine questions and revisit error books.
+5. **Scale.** Add more classes, teachers and subjects to the same platform.
 
 ---
 
-## Tech stack
+## For technical teams
 
-| Layer | Technology |
-| --- | --- |
-| Student app | Expo SDK 53, React Native 0.79, Expo Router, NativeWind, TanStack Query, Zustand, i18next |
-| Admin panel | React 19, Vite, TypeScript, Tailwind CSS, React Router, TanStack Query |
-| API | Node 22, Fastify 5, TypeScript, Prisma 6, PostgreSQL, Zod |
-| Auth | JWT access tokens, rotating hashed refresh tokens, bcrypt |
-| Images | Cloudflare R2 presigned uploads |
-| Hosting | Railway (API + Postgres), Cloudflare Pages/Vercel (web), EAS Build (native) |
+The repository includes full engineering documentation:
 
----
+- [Development guide](docs/DEVELOPMENT.md) — local setup, commands and project layout
+- [Technical documentation](docs/TECHNICAL.md) — architecture, data model, scoring and security
+- [Deployment guide](docs/DEPLOYMENT.md) — Railway, Cloudflare, R2 and EAS setup
 
-## Repository layout
-
-```text
-paper-free/
-  apps/
-    api/        Fastify + Prisma API with migrations and seed data
-    admin/      React/Vite admin panel
-    mobile/     Expo student app (Android, iOS, web)
-  packages/
-    shared/     Shared TypeScript DTOs and types
-  infra/        Local Postgres and deployment helpers
-  DEPLOYMENT.md Full production deployment guide
-```
+The platform is built with a modern web stack and can be deployed in a school-controlled environment,
+with the school retaining control of its own content and accounts.
 
 ---
 
-## Requirements
+## Status
 
-- Node 22 LTS (`>=22 <23`). Expo SDK 53 is not tested on Node 26.
-  With `fnm`: `fnm install 22 && fnm use 22`.
-- npm 10+
-- PostgreSQL 14+ (or use the embedded dev database)
-- Optional: Cloudflare R2 bucket for image uploads
+Paper-Free is deployment-ready for a school pilot. The core student, teacher and admin flows are built and
+tested. A production rollout still needs school-specific content, branding, a privacy review and—if image
+uploads are required—a configured Cloudflare R2 bucket.
 
----
-
-## Quick start
-
-```bash
-npm install
-
-# 1. Database
-#    Windows/no Docker: starts an embedded PostgreSQL on :5432
-npm run db:start
-
-#    Or with Docker:
-#    docker compose -f infra/docker-compose.yml up -d
-
-# 2. Apply migrations and demo data
-npm run db:deploy
-npm run db:seed
-
-# 3. API — http://localhost:4000
-npm run dev:api
-
-# 4. Admin panel — http://localhost:5173
-npm run dev:admin
-
-# 5. Student app
-npm run dev:mobile
-# press w for web, a for Android, i for iOS
-```
-
-### Environment files
-
-Copy the examples and edit:
-
-- `apps/api/.env` — from `apps/api/.env.example`
-- `apps/mobile/.env` — from `apps/mobile/.env.example`
-- `apps/admin/.env` — from `apps/admin/.env.example`
-
-For a physical phone, set `EXPO_PUBLIC_API_URL` to your computer's LAN address, for example
-`http://192.168.1.20:4000/v1`. The Android emulator uses `http://10.0.2.2:4000/v1`.
-
----
-
-## Demo accounts
-
-Only shown in development builds. Do not use these credentials in production.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@paperfree.local` | `Admin123!` |
-| Teacher | `teacher@paperfree.local` | `Teacher123!` |
-| Student | `student@paperfree.local` | `Student123!` |
-
-Class join code: `DSE2026`.
-
-The seed creates three DSE-style subjects with sample papers so the full flow can be tested immediately.
-
----
-
-## Testing
-
-```bash
-npm run typecheck   # API, admin and mobile
-npm test            # API unit tests
-npm run build       # API + admin production builds
-```
-
-Manual smoke test:
-
-1. Log in as the student and take a paper.
-2. Answer MC questions and a long question.
-3. Submit and self-mark the long answer.
-4. Confirm the error book and learning record.
-5. Log in as admin and edit/publish a paper.
-6. Create a class and view its analytics.
-
----
-
-## API overview
-
-Base URL: `/v1`
-
-- `POST /auth/register`, `/auth/login`, `/auth/guest`, `/auth/upgrade-guest`
-- `POST /auth/refresh`, `/auth/logout`
-- `GET/PATCH /me`, `DELETE /me`
-- `GET /my/classes`
-- `GET /subjects`, `/subjects/:id/papers`, `/papers/:id`
-- `POST /attempts`, `GET /attempts/:id`
-- `PATCH /attempts/:id/answers/:questionId`
-- `GET /attempts/:id/answers/:questionId/key`
-- `POST /attempts/:id/self-mark`, `/attempts/:id/submit`
-- `GET /attempts/:id/review`
-- `GET /me/attempts`, `GET /me/stats`
-- `GET/POST/PATCH/DELETE /me/error-books`, item endpoints
-- `POST /uploads/presign`
-- `/admin/*` for content, classes, users, analytics and import/export
-
-Content endpoints require an authenticated student or guest.
-
----
-
-## Image storage
-
-Question images, avatars and student answer photos use Cloudflare R2 presigned uploads. Add these to
-`apps/api/.env` to enable uploads:
-
-```env
-R2_ACCOUNT_ID=...
-R2_ACCESS_KEY_ID=...
-R2_SECRET_ACCESS_KEY=...
-R2_BUCKET=paper-free
-R2_PUBLIC_URL=https://your-public-r2-url
-```
-
-Add a CORS rule allowing `PUT` from the admin/web origins with `Content-Type` allowed.
-
-Without R2, image upload controls show a clear “not configured” message; the rest of the app works normally.
-
----
-
-## Deployment
-
-See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for the full production guide:
-
-- Railway API + PostgreSQL
-- First admin account
-- Cloudflare R2
-- Cloudflare Pages admin + student web
-- EAS Android/iOS builds
-- Domains, CORS, backups and security checklist
-
----
-
-## Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev:api` | API with watch mode |
-| `npm run dev:admin` | Admin panel dev server |
-| `npm run dev:mobile` | Expo dev server |
-| `npm run export:web` | Export the student web app |
-| `npm run typecheck` | Type-check all workspaces |
-| `npm test` | Run API unit tests |
-| `npm run build` | Build API + admin |
-| `npm run db:start` | Embedded local PostgreSQL |
-| `npm run db:deploy` | Apply committed migrations |
-| `npm run db:migrate` | Create a new Prisma migration |
-| `npm run db:seed` | Seed demo data |
-| `npm run db:push` | Push schema directly (prototyping only) |
-
----
-
-## Design notes
-
-- **Server-side scoring:** the client never decides the final mark.
-- **Question snapshots:** attempts store a snapshot of each question, so editing a question later does not
-  corrupt historical records.
-- **Guest upgrade:** guests get a temporary account; creating an account upgrades the same user so error
-  books and records are preserved.
-- **Teacher scoping:** teachers can edit papers they created and only manage their own classes.
-- **Delete protection:** papers, subjects and questions that have student attempts cannot be deleted.
-- **Bilingual UI:** English and Traditional Chinese, with content language tags.
-
----
-
-## Current limitations
-
-- Online-only; there is no offline mode.
-- Math-heavy questions use images; LaTeX rendering is not included.
-- Password reset is admin-only; there is no email service configured.
-- Teacher-assigned homework and live exams are not part of v1.
-- App Store/Play Store submission requires school branding, a privacy policy and store accounts.
-- Student answer photos are stored in the configured R2 bucket; review the bucket's privacy settings for
-  your school's requirements.
-
----
-
-## License
-
-Private school project. Add a license before distributing publicly.
+For a pilot discussion, start with the deployment guide and one real paper.
