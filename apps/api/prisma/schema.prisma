@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum Language {
+  ZH_HK
+  EN
+}
+
+enum QuestionType {
+  MC
+  LONG
+}
+
+enum MarkingMode {
+  IMMEDIATE
+  END
+}
+
+enum AttemptMode {
+  FULL
+  RANGE
+  RANDOM
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  AWAITING_SELF_MARK
+  COMPLETED
+}
+
+enum ErrorBookSource {
+  AUTO
+  MANUAL
+}
+
+model User {
+  id                String         @id @default(cuid())
+  email             String         @unique
+  passwordHash      String
+  name              String
+  role              Role           @default(STUDENT)
+  isGuest           Boolean        @default(false)
+  avatarKey         String?
+  preferredLanguage Language       @default(ZH_HK)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  taughtClasses  Class[]        @relation("ClassTeacher")
+  enrollments    Enrollment[]
+  attempts       Attempt[]
+  errorBooks     ErrorBook[]
+  refreshTokens  RefreshToken[]
+  createdPapers  Paper[]        @relation("PaperAuthor")
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Class {
+  id        String   @id @default(cuid())
+  name      String
+  joinCode  String   @unique
+  teacherId String?
+  createdAt DateTime @default(now())
+
+  teacher     User?        @relation("ClassTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+  enrollments Enrollment[]
+
+  @@index([teacherId])
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  classId   String
+  studentId String
+  joinedAt  DateTime @default(now())
+
+  class   Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  student User  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, studentId])
+  @@index([studentId])
+}
+
+model Subject {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  nameZh    String
+  nameEn    String
+  createdAt DateTime @default(now())
+
+  papers Paper[]
+}
+
+model Paper {
+  id              String      @id @default(cuid())
+  subjectId       String
+  titleZh         String
+  titleEn         String
+  year            Int?
+  source          String?
+  durationMinutes Int         @default(60)
+  language        Language    @default(ZH_HK)
+  markingMode     MarkingMode @default(END)
+  published       Boolean     @default(false)
+  createdById     String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  subject   Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdBy User?      @relation("PaperAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+  questions Question[]
+  attempts  Attempt[]
+
+  @@index([subjectId])
+  @@index([createdById])
+}
+
+model Question {
+  id             String       @id @default(cuid())
+  paperId        String
+  order          Int          @default(0)
+  type           QuestionType
+  prompt         String
+  language       Language     @default(ZH_HK)
+  marks          Float        @default(1)
+  topic          String?
+  imageKey       String?
+  answerImageKey String?
+  schemeImageKey String?
+  modelAnswer    String?
+  markingScheme  String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  paper            Paper            @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  options          QuestionOption[]
+  attemptQuestions AttemptQuestion[]
+  errorBookItems   ErrorBookItem[]
+
+  @@index([paperId, order])
+}
+
+model QuestionOption {
+  id         String  @id @default(cuid())
+  questionId String
+  order      Int
+  label      String
+  isCorrect  Boolean @default(false)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, order])
+}
+
+model Attempt {
+  id          String        @id @default(cuid())
+  clientId    String?       @unique
+  userId      String
+  paperId     String
+  mode        AttemptMode
+  status      AttemptStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now())
+  expiresAt   DateTime?
+  submittedAt DateTime?
+  score       Float         @default(0)
+  maxScore    Float         @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paper     Paper             @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  questions AttemptQuestion[]
+
+  @@index([userId, createdAt])
+  @@index([paperId])
+}
+
+model AttemptQuestion {
+  id              String   @id @default(cuid())
+  attemptId       String
+  questionId      String
+  order           Int
+  type            QuestionType
+  marks           Float
+  snapshot        Json
+  selectedOptionId String?
+  answerText      String?
+  answerPhotoKeys String[] @default([])
+  awardedMarks    Float?
+  selfMarked      Boolean  @default(false)
+  isCorrect       Boolean?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId, order])
+}
+
+model ErrorBook {
+  id        String   @id @default(cuid())
+  clientId  String?  @unique
+  userId    String
+  name      String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items ErrorBookItem[]
+
+  @@index([userId])
+}
+
+model ErrorBookItem {
+  id          String          @id @default(cuid())
+  errorBookId String
+  questionId  String
+  source      ErrorBookSource @default(MANUAL)
+  addedAt     DateTime        @default(now())
+
+  errorBook ErrorBook @relation(fields: [errorBookId], references: [id], onDelete: Cascade)
+  question  Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([errorBookId, questionId])
+  @@index([errorBookId])
+  @@index([questionId])
+}

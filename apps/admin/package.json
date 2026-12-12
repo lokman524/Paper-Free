@@ -1,0 +1,33 @@
+{
+  "name": "@paper-free/admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@paper-free/shared": "*",
+    "@tanstack/react-query": "^5.64.2",
+    "lucide-react": "^0.474.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-hook-form": "^7.54.2",
+    "react-router-dom": "^7.1.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "~19.0.10",
+    "@types/react-dom": "~19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.3",
+    "vite": "^6.0.11"
+  }
+}
