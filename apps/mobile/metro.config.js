@@ -15,4 +15,13 @@ config.resolver.nodeModulesPaths = [
 ];
 config.resolver.disableHierarchicalLookup = false;
 
+// The workspace root is watched so Expo can resolve hoisted packages. Exclude
+// other apps' build/cache folders so Metro does not try to watch temporary
+// files such as apps/admin/.vite/deps_temp_*.
+config.resolver.blockList = [
+  /apps[\\/]admin[\\/]\.vite[\\/].*/,
+  /apps[\\/]admin[\\/]dist[\\/].*/,
+  /apps[\\/]api[\\/]dist[\\/].*/,
+];
+
 module.exports = withNativeWind(config, { input: "./app/globals.css" });
